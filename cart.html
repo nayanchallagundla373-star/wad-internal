@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Cart – ShopCart</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="catalog.html" class="nav-logo"> ShopCart</a>
+  <div class="nav-links">
+    <a href="catalog.html" class="nav-link">← Continue Shopping</a>
+    <a href="LogoutServlet" class="nav-link">Logout</a>
+    <a href="cart.html" class="nav-cart-btn">
+     Cart <span class="cart-badge">0</span>
+    </a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="cart-layout">
+    <div class="cart-box">
+      <div class="cart-box-header">
+        <h2>My Cart</h2>
+        <button class="clear-btn" onclick="clearCart()">Clear all</button>
+      </div>
+      <div id="cart-items"></div>
+    </div>
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+      <div id="cart-summary"></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+      <div class="trust-badges">
+        <div class="trust-badge"> 100% Secure Payments</div>
+        <div class="trust-badge"> Free delivery above ₹499</div>
+        <div class="trust-badge"> Easy 30-day returns</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 ShopCart — All rights reserved.</footer>
+
+<script>
+function checkout() {
+  if (getCart().length === 0) { showToast('Your cart is empty!'); return; }
+  showToast('Order placed successfully!');
+  setTimeout(() => { clearCart(); }, 1600);
+}
+</script>
+</body>
+</html>

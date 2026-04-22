@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Shop – ShopCart</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="catalog.html" class="nav-logo">🛒 ShopCart</a>
+  <div class="nav-links">
+    <a href="catalog.html" class="nav-link">Home</a>
+    <a href="LogoutServlet" class="nav-link">Logout</a>
+    <a href="cart.html" class="nav-cart-btn">
+      🛒 Cart <span class="cart-badge">0</span>
+    </a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">All Products</div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filter('all',this)">All</button>
+      <button class="filter-btn" onclick="filter('electronics',this)">Electronics</button>
+      <button class="filter-btn" onclick="filter('audio',this)">Audio</button>
+      <button class="filter-btn" onclick="filter('wearables',this)">Wearables</button>
+      <button class="filter-btn" onclick="filter('accessories',this)">Accessories</button>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="product-card" data-cat="electronics">
+      <div class="product-img"><span class="badge">-35%</span>📱</div>
+      <div class="product-info">
+        <div class="product-name">Smartphone Pro Max 5G</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span> 4.2 (1,842)</div>
+        <div class="price-row"><span class="price">₹12,999</span><span class="price-old">₹19,999</span><span class="price-off">35% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Smartphone Pro Max 5G" onclick="addToCart('Smartphone Pro Max 5G',12999,'📱')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="electronics">
+      <div class="product-img"><span class="badge">-20%</span>💻</div>
+      <div class="product-info">
+        <div class="product-name">UltraBook Laptop 16GB</div>
+        <div class="product-rating"><span class="stars">★★★★★</span> 4.7 (3,210)</div>
+        <div class="price-row"><span class="price">₹54,999</span><span class="price-old">₹68,999</span><span class="price-off">20% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="UltraBook Laptop 16GB" onclick="addToCart('UltraBook Laptop 16GB',54999,'💻')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="audio">
+      <div class="product-img"><span class="badge">-40%</span>🎧</div>
+      <div class="product-info">
+        <div class="product-name">Noise Cancelling Headphones</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span> 4.4 (5,670)</div>
+        <div class="price-row"><span class="price">₹2,499</span><span class="price-old">₹4,199</span><span class="price-off">40% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Noise Cancelling Headphones" onclick="addToCart('Noise Cancelling Headphones',2499,'🎧')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="wearables">
+      <div class="product-img"><span class="badge">-25%</span>⌚</div>
+      <div class="product-info">
+        <div class="product-name">Smartwatch Series 8 AMOLED</div>
+        <div class="product-rating"><span class="stars">★★★★★</span> 4.6 (2,100)</div>
+        <div class="price-row"><span class="price">₹8,999</span><span class="price-old">₹11,999</span><span class="price-off">25% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Smartwatch Series 8 AMOLED" onclick="addToCart('Smartwatch Series 8 AMOLED',8999,'⌚')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="accessories">
+      <div class="product-img"><span class="badge">-50%</span>🖱️</div>
+      <div class="product-info">
+        <div class="product-name">Wireless Ergonomic Mouse</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span> 4.3 (8,920)</div>
+        <div class="price-row"><span class="price">₹999</span><span class="price-old">₹1,999</span><span class="price-off">50% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Wireless Ergonomic Mouse" onclick="addToCart('Wireless Ergonomic Mouse',999,'🖱️')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="audio">
+      <div class="product-img"><span class="badge">-30%</span>🔊</div>
+      <div class="product-info">
+        <div class="product-name">Bluetooth Speaker 360° Bass</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span> 4.1 (4,300)</div>
+        <div class="price-row"><span class="price">₹1,799</span><span class="price-old">₹2,599</span><span class="price-off">30% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Bluetooth Speaker 360° Bass" onclick="addToCart('Bluetooth Speaker 360° Bass',1799,'🔊')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="accessories">
+      <div class="product-img"><span class="badge">-45%</span>⌨️</div>
+      <div class="product-info">
+        <div class="product-name">Mechanical Gaming Keyboard</div>
+        <div class="product-rating"><span class="stars">★★★★★</span> 4.8 (6,540)</div>
+        <div class="price-row"><span class="price">₹2,199</span><span class="price-old">₹3,999</span><span class="price-off">45% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Mechanical Gaming Keyboard" onclick="addToCart('Mechanical Gaming Keyboard',2199,'⌨️')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="wearables">
+      <div class="product-img"><span class="badge">-15%</span>🎮</div>
+      <div class="product-info">
+        <div class="product-name">Gaming Controller Wireless</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span> 4.5 (3,780)</div>
+        <div class="price-row"><span class="price">₹3,499</span><span class="price-old">₹4,099</span><span class="price-off">15% off</span></div>
+        <div class="product-actions">
+          <button class="btn-add" data-name="Gaming Controller Wireless" onclick="addToCart('Gaming Controller Wireless',3499,'🎮')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2025 ShopCart — All rights reserved.</footer>
+
+<script>
+function filter(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
